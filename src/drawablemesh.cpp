@@ -62,25 +62,25 @@ void DrawableMesh::createScreenQuadVAO()
     // Generates and populates a VBO for vertex coords
     glGenBuffers(1, &(m_vertexVBO));
     glBindBuffer(GL_ARRAY_BUFFER, m_vertexVBO);
-    size_t verticesNBytes = vertices.size() * sizeof(vertices[0]);
+    size_t verticesNBytes = vertices.size() * sizeof(vertices.front());
     glBufferData(GL_ARRAY_BUFFER, verticesNBytes, vertices.data(), GL_STATIC_DRAW);
 
     // Generates and populates a VBO for vertex normals
     glGenBuffers(1, &(m_normalVBO));
     glBindBuffer(GL_ARRAY_BUFFER, m_normalVBO);
-    size_t normalsNBytes = normals.size() * sizeof(normals[0]);
+    size_t normalsNBytes = normals.size() * sizeof(normals.front());
     glBufferData(GL_ARRAY_BUFFER, normalsNBytes, normals.data(), GL_STATIC_DRAW);
 
     // Generates and populates a VBO for the element indices
     glGenBuffers(1, &(m_indexVBO));
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_indexVBO);
-    size_t indicesNBytes = indices.size() * sizeof(indices[0]);
+    size_t indicesNBytes = indices.size() * sizeof(indices.front());
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, indicesNBytes, indices.data(), GL_STATIC_DRAW);
 
     // Generates and populates a VBO for UV coords
     glGenBuffers(1, &(m_uvVBO));
     glBindBuffer(GL_ARRAY_BUFFER, m_uvVBO);
-    size_t texcoordsNBytes = texcoords.size() * sizeof(texcoords[0]);
+    size_t texcoordsNBytes = texcoords.size() * sizeof(texcoords.front());
     glBufferData(GL_ARRAY_BUFFER, texcoordsNBytes, texcoords.data(), GL_STATIC_DRAW);
 
 
@@ -101,7 +101,7 @@ void DrawableMesh::createScreenQuadVAO()
     glVertexAttribPointer(UV, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
 
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_indexVBO);
-    glBindVertexArray(m_defaultVAO); // unbinds the VAO
+    glBindVertexArray(0); // unbinds the VAO
 
     // Additional information required by draw calls
     m_numVertices = (unsigned int)vertices.size();
@@ -137,19 +137,19 @@ void DrawableMesh::createUnitCubeVAO()
     // Generates and populates a VBO for vertex coords
     glGenBuffers(1, &(m_vertexVBO));
     glBindBuffer(GL_ARRAY_BUFFER, m_vertexVBO);
-    size_t verticesNBytes = vertices.size() * sizeof(vertices[0]);
+    size_t verticesNBytes = vertices.size() * sizeof(vertices.front());
     glBufferData(GL_ARRAY_BUFFER, verticesNBytes, vertices.data(), GL_STATIC_DRAW);
 
     // Generates and populates a VBO for vertex normals
     glGenBuffers(1, &(m_normalVBO));
     glBindBuffer(GL_ARRAY_BUFFER, m_normalVBO);
-    size_t normalsNBytes = normals.size() * sizeof(normals[0]);
+    size_t normalsNBytes = normals.size() * sizeof(normals.front());
     glBufferData(GL_ARRAY_BUFFER, normalsNBytes, normals.data(), GL_STATIC_DRAW);
 
     // Generates and populates a VBO for the element indices
     glGenBuffers(1, &(m_indexVBO));
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_indexVBO);
-    size_t indicesNBytes = indices.size() * sizeof(indices[0]);
+    size_t indicesNBytes = indices.size() * sizeof(indices.front());
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, indicesNBytes, indices.data(), GL_STATIC_DRAW);
 
 
@@ -166,7 +166,7 @@ void DrawableMesh::createUnitCubeVAO()
     glVertexAttribPointer(NORMAL, 3, GL_FLOAT, GL_FALSE, 0, nullptr);
 
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_indexVBO);
-    glBindVertexArray(m_defaultVAO); // unbinds the VAO
+    glBindVertexArray(0); // unbinds the VAO
 
     // Additional information required by draw calls
     m_numVertices = (unsigned int)vertices.size();
@@ -216,19 +216,19 @@ void DrawableMesh::createSliceVAO(unsigned int _orientation)
     // Generates and populates a VBO for vertex coords
     glGenBuffers(1, &(m_vertexVBO));
     glBindBuffer(GL_ARRAY_BUFFER, m_vertexVBO);
-    size_t verticesNBytes = vertices.size() * sizeof(vertices[0]);
+    size_t verticesNBytes = vertices.size() * sizeof(vertices.front());
     glBufferData(GL_ARRAY_BUFFER, verticesNBytes, vertices.data(), GL_STATIC_DRAW);
 
     // Generates and populates a VBO for 3D Tex coords
     glGenBuffers(1, &(m_tex3dVBO));
     glBindBuffer(GL_ARRAY_BUFFER, m_tex3dVBO);
-    size_t texcoordsNBytes = texcoords.size() * sizeof(texcoords[0]);
+    size_t texcoordsNBytes = texcoords.size() * sizeof(texcoords.front());
     glBufferData(GL_ARRAY_BUFFER, texcoordsNBytes, texcoords.data(), GL_STATIC_DRAW);
 
     // Generates and populates a VBO for the element indices
     glGenBuffers(1, &(m_indexVBO));
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_indexVBO);
-    size_t indicesNBytes = indices.size() * sizeof(indices[0]);
+    size_t indicesNBytes = indices.size() * sizeof(indices.front());
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, indicesNBytes, indices.data(), GL_STATIC_DRAW);
 
 
@@ -245,7 +245,7 @@ void DrawableMesh::createSliceVAO(unsigned int _orientation)
     glVertexAttribPointer(TEX3D, 3, GL_FLOAT, GL_FALSE, 0, nullptr);
 
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_indexVBO);
-    glBindVertexArray(m_defaultVAO); // unbinds the VAO
+    glBindVertexArray(0); // unbinds the VAO
 
     // Additional information required by draw calls
     m_numVertices = (unsigned int)vertices.size();
@@ -277,7 +277,7 @@ void DrawableMesh::drawBoundingGeom(GLuint _program, MVPmatrices& _mvpMatrices)
 
     glDrawElements(GL_TRIANGLES, m_numIndices, GL_UNSIGNED_INT, 0);
 
-    glBindVertexArray(m_defaultVAO);
+    glBindVertexArray(0);
 
     glUseProgram(0);
 }
@@ -307,7 +307,7 @@ void DrawableMesh::drawScreenQuad(GLuint _program, GLuint _tex)
 
     glDrawElements(GL_TRIANGLES, m_numIndices, GL_UNSIGNED_INT, 0);
 
-    glBindVertexArray(m_defaultVAO);
+    glBindVertexArray(0);
 
 
     glUseProgram(0);
@@ -353,7 +353,7 @@ void DrawableMesh::drawDeferred(GLuint _program, Gbuffer _gBufferTex, MVPmatrice
 
     glDrawElements(GL_TRIANGLES, m_numIndices, GL_UNSIGNED_INT, 0);
 
-    glBindVertexArray(m_defaultVAO);
+    glBindVertexArray(0);
 
 
     glUseProgram(0);
@@ -394,7 +394,7 @@ void DrawableMesh::drawRayCast(GLuint _program, RayCasting& _rayCastTex, GLuint 
 
     glDrawElements(GL_TRIANGLES, m_numIndices, GL_UNSIGNED_INT, 0);
 
-    glBindVertexArray(m_defaultVAO);
+    glBindVertexArray(0);
 
     glUseProgram(0);
 }
@@ -445,7 +445,7 @@ void DrawableMesh::drawIsoSurf(GLuint _program, RayCasting& _rayCastTex, GLuint 
 
     glDrawElements(GL_TRIANGLES, m_numIndices, GL_UNSIGNED_INT, 0);
 
-    glBindVertexArray(m_defaultVAO);
+    glBindVertexArray(0);
 
     glUseProgram(0);
 }
@@ -478,7 +478,7 @@ void DrawableMesh::drawSlice(GLuint _program, MVPmatrices& _mvpMatrices, glm::ma
 
     glDrawElements(GL_TRIANGLES, m_numIndices, GL_UNSIGNED_INT, 0);
 
-    glBindVertexArray(m_defaultVAO);
+    glBindVertexArray(0);
 
 
     glUseProgram(0);

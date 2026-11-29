@@ -51,8 +51,6 @@ DrawableMesh* m_drawSliceC;     /*!<  drawable object: Coronal slice */
 DrawableMesh* m_drawSliceS;     /*!<  drawable object: Sagittal slice */
 
 glm::mat4 m_modelMatrix;        /*!<  model matrix of the mesh */
-    
-GLuint m_defaultVAO;            /*!<  default VAO */
 
 std::shared_ptr<VolumeImg> m_volume;
 
@@ -189,7 +187,7 @@ void initialize()
     
 
     // build 3D texture from volume and FBO for raycasting
-     build3DTex(m_rayCasting.volTex, m_volume.get());
+    build3DTex(m_rayCasting.volTex, m_volume.get());
     // build FBO and texture output for front and back face rendering of bounding geometry
     buildScreenFBOandTex(m_frontFaceFBO, m_rayCasting.frontPosTex, TEX_WIDTH, TEX_HEIGHT);
     buildScreenFBOandTex(m_backFaceFBO, m_rayCasting.backPosTex, TEX_WIDTH, TEX_HEIGHT);
@@ -268,6 +266,10 @@ void setupImgui(GLFWwindow *window)
 {
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
+
+    // Disables saving/loading of imgui.ini
+    ImGuiIO& io = ImGui::GetIO();
+    io.IniFilename = nullptr;
 
     // Scale font for hdpi screen 
     ImFontConfig cfg;
@@ -903,10 +905,6 @@ int main(int argc, char** argv)
               << "OpenGL version: " << glGetString(GL_VERSION) << std::endl
               << "GLSL version: " << glGetString(GL_SHADING_LANGUAGE_VERSION) << std::endl
               << "Vendor: " << glGetString(GL_VENDOR) << std::endl;
-
-    glGenVertexArrays(1, &m_defaultVAO);
-    glBindVertexArray(m_defaultVAO);
-
 
     // call init function
     initialize();

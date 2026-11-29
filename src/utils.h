@@ -219,7 +219,7 @@ namespace
         glGetProgramiv(program, GL_LINK_STATUS, &success);
         if (!success)
         {
-            errorLog() << "[ERROR] loadShaderProgram(): Linking failed:";
+            errorLog() << "loadShaderProgram(): Linking failed:";
             showProgramInfoLog(program);
             glDeleteProgram(program);
             glDeleteShader(vertexShader);
@@ -235,8 +235,6 @@ namespace
 
         return program;
     }
-
-
 
 
     /*!
@@ -385,66 +383,6 @@ namespace
         //glGenerateMipmap(GL_TEXTURE_3D);
 
         glBindTexture(GL_TEXTURE_3D, 0);
-
-        errorLog().lastGLerror();
-    }
-
-
-    /*!
-    * \fn buildScreenFBOandTex
-    * \brief Generate a FBO and attach a texture to its color output (used for various screen texture generation)
-    *        - can use a renderbuffer to handle depth buffering (for 3D geometry rendering)
-             - can initialize texture with null alpha value (for TSD texture generation)
-    * \param _screenFBO : pointer to id of FBO to generate
-    * \param _screenTex : pointer to id of texture to generate
-    * \param _texWidth : texture width
-    * \param _texHeight : texture height
-    * \param _useRenderBuffer : use a renderbuffer or not
-    * \param _nullAlpha : initialize texture with null alpha or not
-    */
-    void buildScreenFBOandTex(GLuint* _screenFBO, GLuint* _screenTex, unsigned int _texWidth, unsigned int _texHeight, bool _useRenderBuffer, bool _nullAlpha)
-    {
-
-        // generate FBO 
-        glGenFramebuffers(1, _screenFBO);
-
-        // generate texture
-        glGenTextures(1, _screenTex);
-        glBindTexture(GL_TEXTURE_2D, *_screenTex);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA16F, _texWidth, _texHeight, 0, GL_RGBA, GL_FLOAT, NULL);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-
-        // bind FBO
-        glBindFramebuffer(GL_FRAMEBUFFER, *_screenFBO);
-
-        // attach textures to color output of the FBO
-        glFramebufferTexture(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, *_screenTex, 0);
-
-        if (_nullAlpha)
-        {
-            glDrawBuffer(GL_COLOR_ATTACHMENT0); //Only need to do this once.
-            // make sure that alphae channel is set to zero everywhere (for gaussian blur mask in TSD)
-            GLuint clearColor[4] = { 0, 0, 0, 0 };
-            glClearBufferuiv(GL_COLOR, 0, clearColor);
-        }
-
-        if (_useRenderBuffer)
-        {
-            // create and attach depth buffer (renderbuffer) to handle polygon occlusion properly (for 3D geometry rendering)
-            unsigned int rboScreen;
-            glGenRenderbuffers(1, &rboScreen);
-            glBindRenderbuffer(GL_RENDERBUFFER, rboScreen);
-            glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT, _texWidth, _texHeight);
-            glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, rboScreen);
-        }
-
-        if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
-            errorLog() << "buildScreenFBOandTex(): screen FBO incomplete";
-        }
-
-        // Bind default framebuffer
-        glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
         errorLog().lastGLerror();
     }

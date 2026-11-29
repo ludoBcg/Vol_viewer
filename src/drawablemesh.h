@@ -195,19 +195,18 @@ class DrawableMesh
         |                                                ATTRIBUTES                                                   |
         +-------------------------------------------------------------------------------------------------------------*/
 
-        GLuint m_meshVAO;           /*!< mesh VAO */
-        GLuint m_defaultVAO;        /*!< default VAO */
+        GLuint m_meshVAO = 0;       /*!< mesh VAO */
 
-        GLuint m_vertexVBO;         /*!< name of vertex 3D coords VBO */
-        GLuint m_normalVBO;         /*!< name of normal vector VBO */
-        GLuint m_colorVBO;          /*!< name of rgb color VBO */
+        GLuint m_vertexVBO = 0;     /*!< name of vertex 3D coords VBO */
+        GLuint m_normalVBO = 0;     /*!< name of normal vector VBO */
+        GLuint m_colorVBO = 0;      /*!< name of rgb color VBO */
 
-        GLuint m_uvVBO;             /*!< name of UV coords VBO */
-        GLuint m_tex3dVBO;          /*!< name of 3D TexCoords coords VBO */
-        GLuint m_indexVBO;          /*!< name of index VBO */
+        GLuint m_uvVBO = 0;         /*!< name of UV coords VBO */
+        GLuint m_tex3dVBO = 0;      /*!< name of 3D TexCoords coords VBO */
+        GLuint m_indexVBO = 0;      /*!< name of index VBO */
 
-        unsigned int m_numVertices; /*!< number of vertices in the VBOs */
-        unsigned int m_numIndices;  /*!< number of indices in the index VBO */
+        size_t m_numVertices = 0;   /*!< number of vertices in the VBOs */
+        size_t m_numIndices = 0;    /*!< number of indices in the index VBO */
 
         bool m_useGammaCorrec;      /*!< flag to apply gamma correction or not */
         int m_modeVR;               /*!< VR mode (1 = MIP, 2 = alpha blending, 3 = isusurface, 4 = hybrid)*/
